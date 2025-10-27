@@ -1,0 +1,130 @@
+Perfect! Let’s break it down **clearly** with simple examples — this is **core Docker knowledge** 👇
+
+---
+
+## 🐳 **1️⃣ Docker Image**
+
+**Definition:**
+A **Docker image** is a **read-only template** that contains everything needed to run an application:
+
+* Code
+* Libraries / dependencies
+* Environment variables
+* Configuration files
+
+💡 Think of it like a **blueprint** or **snapshot**.
+
+---
+
+### 🧩 **Example**
+
+Suppose you have a **Python Flask app**.
+
+* You create a Dockerfile like this:
+
+```dockerfile
+FROM python:3.10
+WORKDIR /app
+COPY . /app
+RUN pip install flask
+EXPOSE 5000
+CMD ["python", "app.py"]
+```
+
+* Build the image:
+
+```bash
+docker build -t my-flask-app:1.0 .
+```
+
+Now `my-flask-app:1.0` is a **Docker image** — a blueprint of your Flask app ready to run anywhere.
+
+---
+
+## 🐳 **2️⃣ Docker Container**
+
+**Definition:**
+A **Docker container** is a **running instance of a Docker image**.
+
+💡 Think of it like a **live application** created from the blueprint.
+
+* Containers are **isolated**:
+
+  * They have their own file system, network, and process space.
+* Containers are **temporary** — you can stop, start, or delete them without affecting the image.
+
+---
+
+### 🧩 **Example**
+
+Run the Flask app as a container:
+
+```bash
+docker run -p 5000:5000 my-flask-app:1.0
+```
+
+* Docker creates a **container** from the `my-flask-app:1.0` image
+* App runs in an **isolated environment**
+* You can access it at `http://localhost:5000`
+
+---
+
+## 🔁 **Analogy**
+
+| Concept              | Analogy                                           |
+| -------------------- | ------------------------------------------------- |
+| Docker **Image**     | Recipe for a cake 🍰 (instructions + ingredients) |
+| Docker **Container** | The actual baked cake 🍰 (ready to eat)           |
+
+---
+
+## 🔧 **Commands to Remember**
+
+| Command                   | Purpose                                  |
+| ------------------------- | ---------------------------------------- |
+| `docker images`           | List all images on your system           |
+| `docker ps`               | List running containers                  |
+| `docker ps -a`            | List all containers (running + stopped)  |
+| `docker run <image>`      | Create & start a container from an image |
+| `docker stop <container>` | Stop a running container                 |
+| `docker rm <container>`   | Delete a stopped container               |
+
+---
+
+### ✅ **Summary**
+
+* **Image:** Blueprint / static template
+* **Container:** Running instance / live application
+
+---
+
+If you want, I can draw a **diagram showing the difference between images and containers** — it makes this super easy to remember for interviews.
+
+Do you want me to make that diagram?
+
+
+
+
+docker yaml file
+
+version: '3.7'
+services:
+  currency-exchange:
+    image: in28min/currency-exchange:0.0.1-RELEASE
+    ports:
+      - "8000:8000"
+    restart: always
+    networks:
+      - currency-compose-network
+
+  currency-conversion:
+    image: in28min/currency-conversion:0.0.1-RELEASE
+    ports:
+      - "8100:8100"
+    restart: always
+    environment:
+      CURRENCY_EXCHANGE_SERVICE_HOST: http://currency-exchange
+    depends_on:
+      - currency-exchange
+    networks:
+      - currency-compose-network
